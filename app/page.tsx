@@ -145,6 +145,8 @@ export default function Home() {
   const [quizOpen, setQuizOpen] = useState(false);
   const [quizAnswers, setQuizAnswers] = useState<Record<number, string>>({});
   const [copied, setCopied] = useState(false);
+  const [openGuide, setOpenGuide] = useState<number | null>(0);
+  const [scenarioAnswer, setScenarioAnswer] = useState<string | null>(null);
 
   const quizQuestions = [
     "Are you being asked to pay money before receiving a prize, job, loan or other promised benefit?",
@@ -185,6 +187,15 @@ export default function Home() {
   }
 
   const levelClass = result?.level.toLowerCase() ?? "low";
+  const guides = [
+    { title: "Advance-fee fraud", tag: "419 • Fake prizes • Inheritances", intro: "You are promised money, a contract, a prize or an inheritance — but must pay first.", signs: ["A fee is required before funds or a prize can be released.", "The sender claims you were selected unexpectedly.", "They ask you to keep the arrangement secret.", "The payment must happen through an unusual or hard-to-reverse method."], response: "Do not pay to unlock money you have not independently verified. Check the organisation through an official website or phone number you find yourself." },
+    { title: "Romance and catfishing", tag: "Dating • Emotional pressure", intro: "Someone builds trust online and later invents an emergency that requires money.", signs: ["They avoid meeting or live verification repeatedly.", "A sudden travel, medical, customs or family emergency appears.", "They ask for money, gift cards or crypto.", "They pressure you not to discuss the relationship with others."], response: "Do not send money or identity documents. Talk to someone you trust and verify claims independently. Reverse-search profile photos where appropriate." },
+    { title: "Fake jobs and money mules", tag: "Recruitment • Payments • Remote work", intro: "A supposed employer asks you to receive, move or return money as part of a job.", signs: ["You must use your personal bank account to process company funds.", "You are asked to pay for equipment or training before a verified offer.", "They send money and ask you to forward part of it elsewhere.", "The role has unusually high pay for vague duties."], response: "Never move money for an unknown employer. Contact your bank if funds have already entered your account and do not spend or forward them." },
+    { title: "Phishing and OTP theft", tag: "Fake alerts • Login pages • Codes", intro: "A message imitates a bank, delivery company or service to steal account access.", signs: ["An unexpected message says your account will be blocked.", "A link asks you to sign in or confirm payment details.", "Someone asks you to read out a one-time passcode.", "The sender address or web domain is subtly misspelled."], response: "Do not open the message link. Visit the service using its official app or a saved website address. Never share a one-time code with anyone." },
+    { title: "AI impersonation and deepfakes", tag: "Voice cloning • Fake video • Synthetic text", intro: "Scammers can imitate a familiar voice, create convincing images or write polished messages with AI.", signs: ["A familiar voice makes an unusual urgent money request.", "They insist you cannot verify through another channel.", "A video or voice note is treated as the only proof of identity.", "The request involves secrecy, urgency or an unfamiliar payment method."], response: "Call the person back using a number you already have. Agree on a family verification phrase and confirm unusual requests with another trusted person." },
+    { title: "Investment and crypto fraud", tag: "Trading • Guaranteed returns • Wallets", intro: "A scheme promises unusually high or guaranteed returns and may show fabricated account balances.", signs: ["Returns are described as guaranteed or risk-free.", "You must pay more to withdraw your own balance.", "A stranger or group pressures you to invest quickly.", "They ask for your wallet recovery phrase or private key."], response: "Do not pay withdrawal or tax fees demanded by an unknown platform. Never share a seed phrase or private key. Verify financial firms with the relevant regulator." },
+  ];
+  const scenario = { prompt: "A recruiter offers remote work with excellent pay. They say they will send money to your bank account and ask you to transfer part of it to a supplier. What should you do?", choices: ["Accept — it is part of the job", "Pause and verify; do not move money for them", "Send a small test transfer first"], correct: "Pause and verify; do not move money for them", explanation: "Receiving and forwarding money for an unknown employer can make you a money mule, even if the job looks legitimate. Contact your bank if funds have already arrived." };
 
   return (
     <main>
@@ -203,8 +214,8 @@ export default function Home() {
         </button>
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
           <a href="#message-checker" onClick={() => setMenuOpen(false)}>Check</a>
-          <a href="#account-check" onClick={() => setMenuOpen(false)}>Report</a>
-          <a href="#learn" onClick={() => setMenuOpen(false)}>Learn</a>
+          <a href="#report" onClick={() => setMenuOpen(false)}>Report</a>
+          <a href="#scam-library" onClick={() => setMenuOpen(false)}>Learn</a>
           <a href="#emergency" onClick={() => setMenuOpen(false)}>Emergency</a>
           <a className="nav-help" href="#emergency" onClick={() => setMenuOpen(false)}>Get help <ArrowUpRightIcon /></a>
         </nav>
@@ -357,6 +368,59 @@ export default function Home() {
           <button className="reset-quiz" onClick={() => setQuizAnswers({})}><RotateCcw size={14} /> Reset answers</button>
         </section>
       )}
+
+
+      <section className="learning-library" id="scam-library">
+        <div className="library-heading">
+          <div>
+            <div className="section-kicker">THE LEARNING CENTRE</div>
+            <h2>Know the playbook.<br /><span>Recognise the pressure.</span></h2>
+            <p>Scams change their story. The tactics behind them are often familiar. Open a guide to understand what to look for and how to respond.</p>
+          </div>
+          <div className="library-note"><ShieldCheck size={19} /><span>Learn the behaviour, not the stereotype.</span></div>
+        </div>
+        <div className="guide-list">
+          {guides.map((guide, index) => (
+            <article className={openGuide === index ? "guide-item expanded" : "guide-item"} key={guide.title}>
+              <button className="guide-toggle" onClick={() => setOpenGuide(openGuide === index ? null : index)} aria-expanded={openGuide === index}>
+                <span className="guide-number">{String(index + 1).padStart(2, "0")}</span>
+                <span className="guide-title-wrap"><strong>{guide.title}</strong><small>{guide.tag}</small></span>
+                <span className="guide-chevron">{openGuide === index ? "−" : "+"}</span>
+              </button>
+              {openGuide === index && <div className="guide-content">
+                <p>{guide.intro}</p>
+                <div className="guide-columns"><div><strong>Warning signs</strong>{guide.signs.map((sign) => <p className="guide-sign" key={sign}><Check size={14} />{sign}</p>)}</div><div className="guide-response"><strong>How to protect yourself</strong><p>{guide.response}</p></div></div>
+              </div>}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="spot-scam-section">
+        <div className="spot-scam-copy">
+          <div className="section-kicker">SPOT THE SCAM</div>
+          <h2>One situation.<br /><span>One safer decision.</span></h2>
+          <p>Test your instincts with a short real-world scenario. There is no score to lose — just a useful lesson.</p>
+        </div>
+        <div className="scenario-card">
+          <span className="scenario-label">SCENARIO 01 / 01</span>
+          <h3>{scenario.prompt}</h3>
+          <div className="scenario-choices">
+            {scenario.choices.map((choice) => <button key={choice} className={scenarioAnswer === choice ? "scenario-choice chosen" : "scenario-choice"} onClick={() => setScenarioAnswer(choice)}>{choice}<ArrowRight size={15} /></button>)}
+          </div>
+          {scenarioAnswer && <div className={scenarioAnswer === scenario.correct ? "scenario-feedback correct" : "scenario-feedback"}>
+            <strong>{scenarioAnswer === scenario.correct ? "That is the safer choice." : "Not the safest option."}</strong>
+            <p>{scenario.explanation}</p>
+          </div>}
+          <button className="scenario-reset" onClick={() => setScenarioAnswer(null)}><RotateCcw size={13} /> Try again</button>
+        </div>
+      </section>
+
+      <section className="report-foundation" id="report">
+        <div className="report-icon"><Fingerprint size={22} /></div>
+        <div className="report-foundation-copy"><div className="section-kicker">COMMUNITY PROTECTION</div><h2>Help warn the next person.</h2><p>CySafe is preparing a moderated community reporting database. Reports will be reviewed before publication, and reporter identities will never appear in public search results.</p></div>
+        <div className="report-status"><span className="status-dot" /> Secure reporting is being prepared</div>
+      </section>
 
       <section className="emergency-section" id="emergency">
         <div className="emergency-icon"><ShieldAlert size={22} /></div>
