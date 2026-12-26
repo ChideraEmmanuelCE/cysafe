@@ -308,3 +308,47 @@ textarea:focus, input:focus { outline: none; border-color: #68a99a; box-shadow: 
   .report-foundation-copy { min-width: calc(100% - 65px); }
   .report-status { margin-left: 60px; white-space: normal; }
 }
+
+
+/* Final visual pass: quieter hierarchy, consistent surfaces, no decorative excess. */
+:root {
+  --ink: #182624;
+  --ink-soft: #566560;
+  --muted: #7b8983;
+  --line: #e5eae6;
+  --paper: #fafbf9;
+  --teal: #087969;
+  --teal-dark: #066456;
+  --shadow: 0 12px 34px rgba(24, 48, 40, .055);
+}
+h1, h2, h3 { font-family: inherit; }
+.site-header { max-width: 1160px; height: 70px; }
+.nav-links { gap: 29px; }
+.hero-shell { padding-top: 48px; gap: 58px; }
+.hero-copy h1 { font-size: clamp(42px, 4.7vw, 56px); letter-spacing: -2.5px; }
+.eyebrow { letter-spacing: 1.2px; }
+.checker-card, .scenario-card { border-radius: 14px; box-shadow: var(--shadow); }
+.checker-card { padding: 25px; }
+textarea { background: #fcfdfc; }
+.analyze-button { border-radius: 7px; }
+.secondary-section { padding-top: 62px; padding-bottom: 62px; }
+.lookup-coming { min-height: 150px; display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: start; gap: 10px 13px; box-shadow: none; }
+.lookup-coming .coming-icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9px; background: #edf4ef; color: var(--teal); }
+.lookup-coming strong { display: block; margin: 2px 0 5px; color: var(--ink); font-size: 13px; }
+.lookup-coming p { max-width: 390px; margin: 0; color: var(--ink-soft); font-size: 11px; line-height: 1.7; }
+.coming-label { grid-column: 2; color: #78877f; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
+.guide-toggle { padding-top: 17px; padding-bottom: 17px; }
+.guide-title-wrap strong { font-size: 13px; }
+.report-foundation { background: #f5f8f5; border-color: #e5ebe6; }
+.emergency-section { box-shadow: none; }
+.site-footer { background: transparent; }
+@media (max-width: 900px) {
+  .hero-shell { gap: 32px; }
+}
+@media (max-width: 640px) {
+  .site-header { height: 62px; }
+  .hero-shell { padding-top: 32px; }
+  .hero-copy h1 { letter-spacing: -2px; }
+  .checker-card { padding: 18px 15px; }
+  .lookup-coming { min-height: 0; }
+}
