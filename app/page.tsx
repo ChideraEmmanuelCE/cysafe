@@ -79,6 +79,30 @@ const rules: Array<{ title: string; detail: string; points: number; pattern: Reg
     pattern: /\b(whatsapp|telegram|move (?:this|our chat) (?:to|over to)|can't call|cannot call|message me privately)\b/i,
   },
   {
+    title: "Bank, government or company impersonation",
+    detail: "A message may be pretending to come from a trusted institution to make you obey instructions or reveal information.",
+    points: 20,
+    pattern: /\\b(bank security team|fraud department|tax authority|government grant|police officer|customs officer|official support team|your account is under investigation)\\b/i,
+  },
+  {
+    title: "Fake delivery or parcel fee",
+    detail: "Unexpected delivery messages may use a small fee or address-confirmation link to collect card details or login information.",
+    points: 20,
+    pattern: /\\b(parcel (?:is )?(?:on hold|held)|delivery (?:failed|attempt)|redelivery fee|customs payment|confirm delivery address|package awaiting payment)\\b/i,
+  },
+  {
+    title: "Remote access or device-control request",
+    detail: "A stranger asking you to install remote-access software may be trying to control your device or view sensitive information.",
+    points: 30,
+    pattern: /\\b(remote access|screen sharing app|install anydesk|install teamviewer|give me access to your device|share your screen so i can help)\\b/i,
+  },
+  {
+    title: "Wallet recovery phrase or private key request",
+    detail: "A crypto recovery phrase or private key gives control of a wallet. A legitimate support agent should never ask you to share it.",
+    points: 40,
+    pattern: /\\b(seed phrase|recovery phrase|private key|wallet phrase|12[- ]word phrase|24[- ]word phrase)\\b/i,
+  },
+  {
     title: "Emotional emergency or distress",
     detail: "A sudden emergency involving a loved one, travel or medical costs can be used to create pressure before you can verify the story.",
     points: 15,
