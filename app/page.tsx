@@ -2,10 +2,8 @@
 
 import { useMemo, useState } from "react";
 import {
-  ArrowUpRight,
   ArrowRight,
   Check,
-  CircleHelp,
   Clipboard,
   ExternalLink,
   Eye,
@@ -15,7 +13,6 @@ import {
   Menu,
   MessageSquareText,
   RotateCcw,
-  Search,
   Shield,
   ShieldAlert,
   ShieldCheck,
@@ -164,8 +161,6 @@ export default function Home() {
   const [result, setResult] = useState<Assessment | null>(null);
   const [activeSample, setActiveSample] = useState<number | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [lookup, setLookup] = useState("");
-  const [lookupResult, setLookupResult] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
   const [quizAnswers, setQuizAnswers] = useState<Record<number, string>>({});
   const [copied, setCopied] = useState(false);
@@ -206,10 +201,6 @@ export default function Home() {
     setTimeout(() => setCopied(false), 1800);
   }
 
-  function runLookup() {
-    if (lookup.trim()) setLookupResult(true);
-  }
-
   const levelClass = result?.level.toLowerCase() ?? "low";
   const guides = [
     { title: "Advance-fee fraud", tag: "419 • Fake prizes • Inheritances", intro: "You are promised money, a contract, a prize or an inheritance — but must pay first.", signs: ["A fee is required before funds or a prize can be released.", "The sender claims you were selected unexpectedly.", "They ask you to keep the arrangement secret.", "The payment must happen through an unusual or hard-to-reverse method."], response: "Do not pay to unlock money you have not independently verified. Check the organisation through an official website or phone number you find yourself." },
@@ -241,15 +232,14 @@ export default function Home() {
           <a href="#report" onClick={() => setMenuOpen(false)}>Report</a>
           <a href="#scam-library" onClick={() => setMenuOpen(false)}>Learn</a>
           <a href="#emergency" onClick={() => setMenuOpen(false)}>Emergency</a>
-          <a className="nav-help" href="#emergency" onClick={() => setMenuOpen(false)}>Get help <ArrowUpRightIcon /></a>
         </nav>
       </header>
 
       <section className="hero-shell">
         <div className="hero-copy">
-          <div className="eyebrow"><span className="eyebrow-dot" /> EDITORIAL DETECTIVE <span className="eyebrow-divider">/</span> ANTI-SCAM TRIAGE</div>
+          <div className="eyebrow"><span className="eyebrow-dot" /> PRACTICAL ONLINE SAFETY</div>
           <h1>Before you send<br className="desktop-break" /> a dime, <span>check it here.</span></h1>
-          <p className="hero-description">Paste a suspicious message, check an account, or take our quick pitch check. Get a clear explanation of the warning signs — without sharing your private message.</p>
+          <p className="hero-description">Paste a suspicious message or work through a short pitch check. See the warning signs in plain language, without uploading your message.</p>
           <div className="hero-proof">
             <span><LockKeyhole size={15} /> Private by default</span>
             <span><Fingerprint size={15} /> No account needed</span>
@@ -348,15 +338,17 @@ export default function Home() {
 
       <section className="secondary-section" id="account-check">
         <div className="secondary-copy">
-          <div className="section-kicker">COMMUNITY LOOKUP</div>
-          <h2>Check before you trust an account.</h2>
-          <p>Search a phone number, email or payment handle for community reports. A report is a warning to investigate — not proof of wrongdoing.</p>
+          <div className="section-kicker">COMMUNITY REPORTS</div>
+          <h2>Account lookup is coming later.</h2>
+          <p>We are not showing unverified accusations or pretending a report database is live. When community lookup launches, reports will be reviewed and clearly labelled.</p>
         </div>
-        <div className="lookup-card">
-          <label htmlFor="lookup-input">Phone, email, username or payment tag</label>
-          <div className="lookup-field"><Search size={18} /><input id="lookup-input" value={lookup} onChange={(event) => { setLookup(event.target.value); setLookupResult(false); }} placeholder="e.g. name@example.com" /><button onClick={runLookup} disabled={!lookup.trim()}>Search</button></div>
-          {lookupResult && <div className="lookup-empty"><CircleHelp size={18} /><div><strong>No live community database connected yet</strong><p>This first release only includes the private message checker. Community lookup will be enabled after the secure reporting database is configured.</p></div></div>}
-          <p className="lookup-note"><LockKeyhole size={13} /> Phone numbers and email sender details can be spoofed or reassigned.</p>
+        <div className="lookup-card lookup-coming">
+          <span className="coming-icon"><LockKeyhole size={18} /></span>
+          <div>
+            <strong>Not available in this release</strong>
+            <p>Phone, email and payment-handle searches will appear here once secure reporting, moderation and appeals are in place.</p>
+          </div>
+          <span className="coming-label">IN DEVELOPMENT</span>
         </div>
       </section>
 
@@ -464,6 +456,3 @@ export default function Home() {
   );
 }
 
-function ArrowUpRightIcon() {
-  return <ArrowUpRight size={14} />;
-}
