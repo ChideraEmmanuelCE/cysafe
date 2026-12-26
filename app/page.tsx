@@ -2,11 +2,9 @@
 
 import { useMemo, useState } from "react";
 import {
-  ArrowDown,
+  ArrowUpRight,
   ArrowRight,
   Check,
-  CheckCircle2,
-  ChevronDown,
   CircleHelp,
   Clipboard,
   ExternalLink,
@@ -21,7 +19,6 @@ import {
   Shield,
   ShieldAlert,
   ShieldCheck,
-  Sparkles,
   X,
 } from "lucide-react";
 
@@ -380,5 +377,5 @@ export default function Home() {
 }
 
 function ArrowUpRightIcon() {
-  return <ArrowDown size={14} className="arrow-diagonal" />;
+  return <ArrowUpRight size={14} />;
 }
